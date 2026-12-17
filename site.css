@@ -364,6 +364,30 @@ body:has(.home, .pp) {
     white-space: nowrap;
   }
 
+  /* ping!pang: readable phone text, the same as the home page. 20px on a
+     393px-wide phone, never under 16px; the side margins shrink first.
+     Pages only scroll when their content is taller than the screen. */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body:has(.pp) { min-height: 0; padding-bottom: 0; }
+  .stage.pp {
+    --pad: clamp(20px, 11.2vw, 44px);
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 24px var(--pad) 48px;
+    font-size: clamp(16px, 5.1vw, 20px);
+  }
+  .faq .pp-title { font-size: 1.15em; }
+  .about .pp-title { font-size: 1.4em; }
+  .faq-list dt { margin-bottom: 0.3em; }
+  .faq-list dd { margin-bottom: 1.2em; }
+  /* Label above value, so the email address fits the width. */
+  .contact-list { grid-template-columns: 1fr; row-gap: 0; }
+  .contact-list dd + dt { margin-top: 0.8em; }
+  .gallery { grid-auto-rows: auto; row-gap: 28px; }
+  .pp-header .swatch { width: 28px; height: 25px; }
+  .sound { width: 32px; height: 32px; }
+  .sound-icon { transform: scale(1.4); }
+
   /* ping!pang shared */
   .pp-header {
     display: flex;
